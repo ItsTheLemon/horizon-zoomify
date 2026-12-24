@@ -1,6 +1,6 @@
 id = "zoomify_port"
 name = "Zoomify"
-version = "2.17.2-horizon.1"
+version = "2.17.2-26.3-horizon.1"
 authors = ["isXander (original)", "ItsTheLemon (Horizon port)"]
 license = "LGPL-3.0-or-later"
 api = "0.2"
@@ -14,8 +14,8 @@ credits = "Original mod: Zoomify by isXander, https://modrinth.com/mod/zoomify"
 homepage = "https://github.com/ItsTheLemon/horizon-zoomify"
 
 [native]
-game = "26.4.1"
-horizon = "ee172b7b26ebc080a62d0914363e5e3c4de68c84"
+game = "26.3"
+horizon = "c666da0ce8ba97d5542e9d321d40f9df10455e29"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
 
 [[native.mixin]]
@@ -97,11 +97,15 @@ bindings = [
 
 [[native.mixin]]
 id = "camera_overlays"
-target = "horizon_client::game::render_tick::Game<'_>::ask_camera_overlay"
-kind = "HEAD"
-cancellable = true
+target = "horizon_client::game::render_tick::Game<'_>::screen_quads"
+kind = "MODIFY_VARIABLE"
+require = 1
+ordinal = 0
+variable = { name = "gui_overlays", ordinal = 0, at = "STORE" }
 helper = "src/mixins/camera_overlays.rs"
-bindings = []
+bindings = [
+    { name = "value", ty = "Vec<horizon_client::hud_layout::GuiDraw>", value = "$value" },
+]
 
 [[native.mixin]]
 id = "look_time"
