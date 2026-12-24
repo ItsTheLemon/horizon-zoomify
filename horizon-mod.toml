@@ -1,0 +1,225 @@
+id = "zoomify_port"
+name = "Zoomify"
+version = "2.17.2-horizon.1"
+authors = ["isXander (original)", "ItsTheLemon (Horizon port)"]
+license = "LGPL-3.0-or-later"
+api = "0.2"
+side = "client"
+capabilities = ["registries"]
+# YetAnotherConfigLib's textures and lang, vendored from the bundled yacl.
+namespaces = ["zoomify", "zoomify_yacl"]
+ported_from = { id = "zoomify", version = "2.17.2", license = "LGPL-3.0-or-later", url = "https://github.com/isXander/Zoomify" }
+description = "A smooth, adjustable zoom on the C key, with scroll to zoom further. Unofficial Horizon port of Zoomify by isXander, https://github.com/isXander/Zoomify."
+credits = "Original mod: Zoomify by isXander, https://modrinth.com/mod/zoomify"
+homepage = "https://github.com/ItsTheLemon/horizon-zoomify"
+
+[native]
+game = "26.4.1"
+horizon = "ee172b7b26ebc080a62d0914363e5e3c4de68c84"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+[[native.mixin]]
+id = "fov_zoom"
+target = "horizon_client::game::fov::Game<'_>::fov_degrees"
+kind = "MODIFY_EXPRESSION_VALUE"
+selector = "self.zoomed_fov_degrees(fov)"
+require = 1
+ordinal = 0
+helper = "src/mixins/fov_zoom.rs"
+bindings = [
+    { name = "value", ty = "f32", value = "$value" },
+    { name = "partial", ty = "f32", value = "partial" },
+]
+
+[[native.mixin]]
+id = "hud_fov_zoom"
+target = "horizon_client::game::fov::Game<'_>::hud_fov_degrees"
+kind = "RETURN"
+helper = "src/mixins/hud_fov_zoom.rs"
+bindings = [
+    { name = "partial", ty = "f32", value = "partial" },
+    { name = "result", ty = "f32", value = "$value" },
+]
+
+[[native.mixin]]
+id = "view_bobbing"
+target = "horizon_client::game::fov::Game<'_>::bob_matrix"
+kind = "MODIFY_EXPRESSION_VALUE"
+selector = "self.avatar.interpolated_bob(partial)"
+require = 1
+ordinal = 0
+helper = "src/mixins/view_bobbing.rs"
+bindings = [
+    { name = "value", ty = "f32", value = "$value" },
+]
+
+[[native.mixin]]
+id = "fov_modifier"
+target = "horizon_client::game::extras::Game<'_>::zoomed_fov_target"
+kind = "RETURN"
+helper = "src/mixins/fov_modifier.rs"
+bindings = [
+    { name = "result", ty = "f32", value = "$value" },
+]
+
+[[native.mixin]]
+id = "facts"
+target = "horizon_client::game::fov::Game<'_>::tick_fov"
+kind = "HEAD"
+helper = "src/mixins/facts.rs"
+bindings = [
+    { name = "game", ty = "&Game<'_>", value = "&*self" },
+]
+
+[[native.mixin]]
+id = "overlay_scope"
+target = "horizon_client::game::render_tick::Game<'_>::screen_quads"
+kind = "MODIFY_EXPRESSION_VALUE"
+selector = "self.scoping()"
+require = 1
+ordinal = 0
+helper = "src/mixins/overlay_scope.rs"
+bindings = [
+    { name = "value", ty = "bool", value = "$value" },
+]
+
+[[native.mixin]]
+id = "hud_scope"
+target = "horizon_client::game::fov::Game<'_>::advance_spyglass"
+kind = "MODIFY_EXPRESSION_VALUE"
+selector = "self.scoping()"
+require = 1
+ordinal = 0
+helper = "src/mixins/hud_scope.rs"
+bindings = [
+    { name = "value", ty = "bool", value = "$value" },
+]
+
+[[native.mixin]]
+id = "camera_overlays"
+target = "horizon_client::game::render_tick::Game<'_>::ask_camera_overlay"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/camera_overlays.rs"
+bindings = []
+
+[[native.mixin]]
+id = "look_time"
+target = "horizon_client::game::pointer_capture::Game<'_>::apply_mouse_look"
+kind = "MODIFY_ARG"
+selector = "self.mouse.handle_accumulated_movement"
+require = 1
+ordinal = 0
+argument = 0
+helper = "src/mixins/look_time.rs"
+bindings = [
+    { name = "value", ty = "f64", value = "$value" },
+]
+
+[[native.mixin]]
+id = "look_options"
+target = "horizon_client::game::pointer_capture::Game<'_>::apply_mouse_look"
+kind = "MODIFY_ARG"
+selector = "self.mouse.handle_accumulated_movement"
+require = 1
+ordinal = 0
+argument = 3
+helper = "src/mixins/look_options.rs"
+bindings = [
+    { name = "value", ty = "LookOptions", value = "$value" },
+]
+
+[[native.mixin]]
+id = "scroll_zoom"
+target = "horizon_client::game::play_input::Game<'_>::hotbar_scroll_canceled"
+kind = "RETURN"
+helper = "src/mixins/scroll_zoom.rs"
+bindings = [
+    { name = "steps", ty = "[i32; 2]", value = "steps" },
+    { name = "result", ty = "bool", value = "$value" },
+]
+
+[[native.mixin]]
+id = "sound_use_spyglass"
+target = "horizon_client::game::fov::Game<'_>::use_spyglass"
+kind = "BEFORE_CALL"
+selector = "self.audio.play"
+require = 1
+ordinal = 0
+cancellable = true
+helper = "src/mixins/sound_use_spyglass.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+]
+
+[[native.mixin]]
+id = "sound_stop_spyglass"
+target = "horizon_client::game::fov::Game<'_>::stop_spyglass"
+kind = "BEFORE_CALL"
+selector = "self.audio.play"
+require = 1
+ordinal = 0
+cancellable = true
+helper = "src/mixins/sound_stop_spyglass.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+]
+
+[[native.mixin]]
+id = "hud_layers"
+target = "horizon_client::game::hud::Game<'_>::hud_layers_into"
+kind = "MODIFY_VARIABLE"
+variable = { name = "show_hud", ordinal = 0, at = "STORE" }
+require = 1
+ordinal = 0
+helper = "src/mixins/hud_layers.rs"
+bindings = [
+    { name = "value", ty = "bool", value = "$value" },
+]
+
+[[native.mixin]]
+id = "sleep_overlay"
+target = "horizon_client::game::hud::Game<'_>::hud_layers_into"
+kind = "MODIFY_EXPRESSION_VALUE"
+selector = "hud_overlays::sleep_overlay(wi, hi, self.sleep_timer as i32)"
+require = 1
+ordinal = 0
+helper = "src/mixins/sleep_overlay.rs"
+bindings = [
+    { name = "value", ty = "Vec<horizon_client::hud_layout::GuiDraw>", value = "$value" },
+]
+
+[[native.mixin]]
+id = "toasts"
+target = "horizon_client::game::hud::Game<'_>::hud_layers_into"
+kind = "MODIFY_ARG"
+selector = "self.draw_every_toast"
+argument = 1
+require = 1
+ordinal = 0
+helper = "src/mixins/toasts.rs"
+bindings = [
+    { name = "value", ty = "bool", value = "$value" },
+    { name = "game", ty = "&Game<'_>", value = "&*self" },
+]
+
+# `ModMenuCompat.getModConfigScreenFactory`: the mod's page in Options > Mods is its own screen.
+[[native.mixin]]
+id = "open_config_screen"
+target = "horizon_client::game::native_hooks::Game<'_>::native_settings_refresh"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/open_config_screen.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "i", ty = "usize", value = "i" },
+]
+
+# ... and closing it goes back to the Mods page.
+[[native.mixin]]
+id = "close_config_screen"
+target = "horizon_client::game::native_hooks::Game<'_>::close_mod_screen"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/close_config_screen.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
