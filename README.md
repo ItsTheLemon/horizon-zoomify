@@ -15,8 +15,11 @@ A port of the Fabric mod [Zoomify](https://modrinth.com/mod/zoomify) by **isXand
 | Minecraft | Made for | Release | File |
 | --- | --- | --- | --- |
 | **26.4.1** | Horizon Nightly 2026-12-24 (`ee172b7`) | [2.17.2-horizon.1](https://github.com/ItsTheLemon/horizon-zoomify/releases/tag/v2.17.2-horizon.1) | [zoomify_port-2.17.2-horizon.1.hmod](https://github.com/ItsTheLemon/horizon-zoomify/releases/download/v2.17.2-horizon.1/zoomify_port-2.17.2-horizon.1.hmod) |
+| **26.3** | Horizon Nightly 2026-12-20 (`c666da0`) | [2.17.2-26.3-horizon.1](https://github.com/ItsTheLemon/horizon-zoomify/releases/tag/v2.17.2-26.3-horizon.1) | [zoomify_port-2.17.2-26.3-horizon.1.hmod](https://github.com/ItsTheLemon/horizon-zoomify/releases/download/v2.17.2-26.3-horizon.1/zoomify_port-2.17.2-26.3-horizon.1.hmod) |
 
 Pick the file for the Horizon build you play on. Each file works only on the build it names.
+
+**About the 26.3 file:** Horizon's launcher builds native mods only for the newest Nightlies, which are all Minecraft 26.4.1 (checked on 24 December 2026). The 26.3 file is for people who run their own developer build of Nightly 2026-12-20. With the normal launcher, take the 26.4.1 file.
 
 ## About
 
@@ -140,7 +143,7 @@ No. Only if you choose a spyglass rule that asks for one.
 2. Put it in the `horizon-native-mods` folder of your instance and turn it on in the Horizon launcher.
 3. Start the game. The launcher builds the mod and asks you to allow native code. Native mods run with your user rights, so only allow ones you trust. All the source is here to read.
 
-**Build it yourself:** `horizon-launcher native-build path/to/horizon-zoomify`. The `main` branch is for Minecraft 26.4.1.
+**Build it yourself:** `horizon-launcher native-build path/to/horizon-zoomify`. The `main` branch is for Minecraft 26.4.1, and the [`mc-26.3`](https://github.com/ItsTheLemon/horizon-zoomify/tree/mc-26.3) branch is for 26.3.
 
 ## Credits
 
