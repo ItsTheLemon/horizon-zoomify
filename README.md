@@ -8,7 +8,7 @@ A port of the Fabric mod [Zoomify](https://modrinth.com/mod/zoomify) by **isXand
 
 **This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed under [Differences from the Fabric mod](#differences-from-the-fabric-mod).
 
-![Before](screenshots/before.jpg)
+![Hold C to zoom, scroll to zoom further](screenshots/zoom.gif)
 
 ## Download
 
@@ -49,14 +49,11 @@ Zoomify gives you a zoom key. Hold C and the view moves in smoothly. Scroll to g
 
 Taken in game with this port, on Minecraft 26.4.1.
 
-![Holding C](screenshots/zoom.jpg)
-*Holding C*
+![Zoomed in on the village](screenshots/zoomed.jpg)
+*Zoomed in on the village*
 
-![The slow second zoom, with the HUD hidden](screenshots/second.jpg)
-*The slow second zoom, with the HUD hidden*
-
-![The settings screen](screenshots/config.jpg)
-*The settings screen*
+![The same view without zoom](screenshots/before.jpg)
+*The same view without zoom*
 
 ## Keys
 
