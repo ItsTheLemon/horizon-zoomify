@@ -14,6 +14,7 @@ A port of the Fabric mod [Zoomify](https://modrinth.com/mod/zoomify) by **isXand
 
 | Minecraft | Made for | Release | File |
 | --- | --- | --- | --- |
+| **26.4.1** | Horizon Nightly 2026-12-25 (`0342a42`) | [2.17.2-horizon.2](https://github.com/ItsTheLemon/horizon-zoomify/releases/tag/v2.17.2-horizon.2) | [zoomify_port-2.17.2-horizon.2.hmod](https://github.com/ItsTheLemon/horizon-zoomify/releases/download/v2.17.2-horizon.2/zoomify_port-2.17.2-horizon.2.hmod) |
 | **26.4.1** | Horizon Nightly 2026-12-24 (`ee172b7`) | [2.17.2-horizon.1](https://github.com/ItsTheLemon/horizon-zoomify/releases/tag/v2.17.2-horizon.1) | [zoomify_port-2.17.2-horizon.1.hmod](https://github.com/ItsTheLemon/horizon-zoomify/releases/download/v2.17.2-horizon.1/zoomify_port-2.17.2-horizon.1.hmod) |
 | **26.3** | Horizon Nightly 2026-12-20 (`c666da0`) | [2.17.2-26.3-horizon.1](https://github.com/ItsTheLemon/horizon-zoomify/releases/tag/v2.17.2-26.3-horizon.1) | [zoomify_port-2.17.2-26.3-horizon.1.hmod](https://github.com/ItsTheLemon/horizon-zoomify/releases/download/v2.17.2-26.3-horizon.1/zoomify_port-2.17.2-26.3-horizon.1.hmod) |
 
